@@ -1,0 +1,24 @@
+{
+  "generationParameters": {
+    "generationDate": "Thu Dec 10 2026 12:16:46 GMT+0100 (Central European Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://vsapmed01.kloeckner.com:8443/sap/opu/odata4/dkm/sb_hawa_reqdata/srvd/dkm/sd_hawa_reqdata/0001/",
+    "appName": "dkm_orderlist",
+    "appTitle": "DMS Order List",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "dkm",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.108.56",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.32.0",
+    "template": "Basic V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```",
+    "valueHelpDownloaded": true
+  }
+}

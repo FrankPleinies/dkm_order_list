@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="RequestDataType">
+                <Key>
+                    <PropertyRef Name="DocId"/>
+                    <PropertyRef Name="ItemId"/>
+                </Key>
+                <Property Name="DocId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ItemId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="Workstation" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ItemCat" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="ItemType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="EWMDlvNo" Type="Edm.String" Nullable="false" MaxLength="35"/>
+                <Property Name="EWMDlvPos" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Doccat" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="ProductId" Type="Edm.Guid"/>
+                <Property Name="ProductNo" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="ProductText" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="BatchId" Type="Edm.Guid"/>
+                <Property Name="BatchNo" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="Licha" Type="Edm.String" Nullable="false" MaxLength="15"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3"/>
+                <Property Name="UOM" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="RefDocNo" Type="Edm.String" Nullable="false" MaxLength="35"/>
+                <Property Name="RefItemNo" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="StockDoccat" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="StockDocNo" Type="Edm.String" Nullable="false" MaxLength="35"/>
+                <Property Name="StockItemNo" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Vbeln" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="AddrWE" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Lddat" Type="Edm.Date"/>
+                <Property Name="Ldtime" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="Name1" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="Name2" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="Ort01" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="QtyAlt" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3"/>
+                <Property Name="UOMAlt" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="Abholer" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_Stock" Type="Collection(com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.StockEWMDataType)" Partner="_Main">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="_Texts" Type="Collection(com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.TextsDataType)" Partner="_Main">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="StockEWMDataType">
+                <Key>
+                    <PropertyRef Name="guid_stock_id"/>
+                </Key>
+                <Property Name="guid_stock_id" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="DocId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ItemId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="Workstation" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Lgpla" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Huident" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="Product" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="Charge" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="Quantity" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3"/>
+                <Property Name="UOM" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="CwQuan" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3"/>
+                <Property Name="CwUOM" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="COO" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="Guid_Parent" Type="Edm.Guid"/>
+                <Property Name="Guid_Stock" Type="Edm.Guid"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_Main" Type="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.RequestDataType" Nullable="false" Partner="_Stock">
+                    <ReferentialConstraint Property="DocId" ReferencedProperty="DocId"/>
+                    <ReferentialConstraint Property="ItemId" ReferencedProperty="ItemId"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="TextsDataType">
+                <Key>
+                    <PropertyRef Name="DocId"/>
+                    <PropertyRef Name="ItemId"/>
+                    <PropertyRef Name="TextId"/>
+                </Key>
+                <Property Name="DocId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ItemId" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="TextId" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="TextIdLabel" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="LongText" Type="Edm.String" Nullable="false"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="_Main" Type="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.RequestDataType" Nullable="false" Partner="_Texts">
+                    <ReferentialConstraint Property="DocId" ReferencedProperty="DocId"/>
+                    <ReferentialConstraint Property="ItemId" ReferencedProperty="ItemId"/>
+                </NavigationProperty>
+            </EntityType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false"/>
+                <Property Name="target" Type="Edm.String"/>
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="longtextUrl" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="onActionRequest" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.StockEWMDataType" Nullable="false"/>
+                <Parameter Name="Workstation" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Parameter Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Parameter Name="DocId" Type="Edm.Guid" Nullable="true"/>
+                <Parameter Name="ItemId" Type="Edm.Guid" Nullable="true"/>
+                <Parameter Name="Guid_Parent" Type="Edm.Guid" Nullable="true"/>
+                <Parameter Name="Guid_Stock" Type="Edm.Guid" Nullable="true"/>
+                <ReturnType Type="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.StockEWMDataType" Nullable="false"/>
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="RequestData" EntityType="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.RequestDataType">
+                    <NavigationPropertyBinding Path="_Stock" Target="StockEWMData"/>
+                    <NavigationPropertyBinding Path="_Texts" Target="TextsData"/>
+                </EntitySet>
+                <EntitySet Name="StockEWMData" EntityType="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.StockEWMDataType">
+                    <NavigationPropertyBinding Path="_Main" Target="RequestData"/>
+                </EntitySet>
+                <EntitySet Name="TextsData" EntityType="com.sap.gateway.srvd.dkm.sd_hawa_reqdata.v0001.TextsDataType">
+                    <NavigationPropertyBinding Path="_Main" Target="RequestData"/>
+                </EntitySet>
+            </EntityContainer>
+            <Annotations Target="SAP__self.RequestDataType/Lgnum">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ItemCat">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Positionstyp"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ItemType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Positionsart"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/EWMDlvNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Belegnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/EWMDlvPos">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Positionsnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Doccat">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Belegtyp"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ProductNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Produkt"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/BatchNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Chargennummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Licha">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lieferantencharge"/>
+                <Annotation Term="SAP__common.Heading" String="LieferCharge"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lieferantenchargennummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Quantity">
+                <Annotation Term="SAP__measures.Unit" Path="UOM"/>
+                <Annotation Term="SAP__common.Label" String="Menge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/UOM">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Mengeneinheit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/RefDocNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Referenzbeleg"/>
+                <Annotation Term="SAP__common.Heading" String="Referenzbelegnummer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Referenzbelegnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/RefItemNo">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="RefPositionsNr."/>
+                <Annotation Term="SAP__common.Heading" String="Referenzpositionsnummer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Referenzpositionsnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/StockDoccat">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Typ"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Sonderreferenzbestandsart"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/StockItemNo">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Kundenauftragspos."/>
+                <Annotation Term="SAP__common.Heading" String="KdAufPos."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Kundenauftragsposition für Kundenauftragsbestand"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Vbeln">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Vertriebsbeleg"/>
+                <Annotation Term="SAP__common.Heading" String="Beleg"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Vertriebsbelegnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/AddrWE">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Warenempfänger"/>
+                <Annotation Term="SAP__common.Heading" String="Warenempf."/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/QtyAlt">
+                <Annotation Term="SAP__measures.Unit" Path="UOMAlt"/>
+                <Annotation Term="SAP__common.Label" String="Menge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/UOMAlt">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Mengeneinheit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/_Stock">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/RequestData">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Stock"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Texts"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Lgnum"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ItemCat"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ItemType"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Doccat"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="BatchNo"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Licha"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Quantity"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="RefDocNo"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StockDoccat"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="QtyAlt"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/_Texts">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType">
+                <Annotation Term="SAP__common.Label" String="Custom Entity for selecting data in HAWA"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/DocId">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Beleg-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/ItemId">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Positions-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Lgnum">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Product">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Produkt"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Charge">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Charge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Quantity">
+                <Annotation Term="SAP__measures.Unit" Path="UOM"/>
+                <Annotation Term="SAP__common.Label" String="Menge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/UOM">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Basismengeneinheit"/>
+                <Annotation Term="SAP__common.Heading" String="BME"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/CwQuan">
+                <Annotation Term="SAP__measures.Unit" Path="CwUOM"/>
+                <Annotation Term="SAP__common.Label" String="Menge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/CwUOM">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Basismengeneinheit"/>
+                <Annotation Term="SAP__common.Heading" String="BME"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/COO">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ursprungsl./-region"/>
+                <Annotation Term="SAP__common.Heading" String="Ursprung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Ursprungsland/-region"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/StockEWMData">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Main"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Lgnum"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Charge"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Quantity"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CwQuan"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="COO"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType">
+                <Annotation Term="SAP__common.Label" String="CustomEntity for selected stock data"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.TextsDataType/DocId">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Beleg-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.TextsDataType/ItemId">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="Positions-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/TextsData">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Main"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="LongText"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>LongText</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.TextsDataType">
+                <Annotation Term="SAP__common.Label" String="CustomEntity for Delivery Texts"/>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/DocId">
+                <Annotation Term="SAP__common.Label" String="Beleg-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ItemId">
+                <Annotation Term="SAP__common.Label" String="Positions-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ProductId">
+                <Annotation Term="SAP__common.Label" String="Produkt-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/ProductText">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/BatchId">
+                <Annotation Term="SAP__common.Label" String="Charge"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/StockDocNo">
+                <Annotation Term="SAP__common.Label" String="Bestandsreferenzbel."/>
+                <Annotation Term="SAP__common.Heading" String="Bestandsreferenzbeleg"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Referenzbeleg für Sonderreferenzbestand"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Lddat">
+                <Annotation Term="SAP__common.Label" String="Ladedatum"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Ldtime">
+                <Annotation Term="SAP__common.Label" String="Lade-Uhrzeit"/>
+                <Annotation Term="SAP__common.Heading" String="LadeZt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lade-Uhrzeit (lokal, auf eine Versandstelle bezogen)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Name1">
+                <Annotation Term="SAP__common.Label" String="Name 1"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Name"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Name2">
+                <Annotation Term="SAP__common.Label" String="Name 2"/>
+            </Annotations>
+            <Annotations Target="SAP__self.RequestDataType/Ort01">
+                <Annotation Term="SAP__common.Label" String="Ort"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/guid_stock_id">
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 byte UUID in 16 bytes (raw format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Guid_Parent">
+                <Annotation Term="SAP__common.Label" String="Parent"/>
+                <Annotation Term="SAP__common.Heading" String="Parent-Guid"/>
+                <Annotation Term="SAP__common.QuickInfo" String="GUID parent"/>
+            </Annotations>
+            <Annotations Target="SAP__self.StockEWMDataType/Guid_Stock">
+                <Annotation Term="SAP__common.Label" String="GUID Stock"/>
+                <Annotation Term="SAP__common.QuickInfo" String="GUID Bestandsposition"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
